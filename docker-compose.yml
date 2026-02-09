@@ -1,0 +1,64 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: fullstack-todo-postgres
+    environment:
+      POSTGRES_USER: todouser
+      POSTGRES_PASSWORD: todopassword
+      POSTGRES_DB: tododb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U todouser -d tododb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - fullstack-network
+
+  # Backend API (FastAPI)
+  backend:
+    image: fullstack-todo-backend:latest
+    container_name: fullstack-todo-backend
+    environment:
+      DATABASE_URL: postgresql://todouser:todopassword@postgres:5432/tododb
+      ENVIRONMENT: development
+      FRONTEND_URL: http://localhost:3000
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-change-this-to-a-secure-random-string}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - fullstack-network
+
+  # Frontend (Next.js)
+  frontend:
+    image: fullstack-todo-frontend:latest
+    container_name: fullstack-todo-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - fullstack-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  fullstack-network:
+    driver: bridge

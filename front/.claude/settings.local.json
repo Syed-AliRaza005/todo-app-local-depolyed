@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la *.json)",
+      "Bash(vercel --version)",
+      "Bash(npx vercel --prod)",
+      "Bash(npx vercel --prod --yes)",
+      "Bash(npx vercel unlink)",
+      "Bash(npx vercel link --delete)",
+      "Bash(npx vercel help link)",
+      "Bash(npx vercel link --project todo-app-with-chatbot)",
+      "Bash(npx vercel link --project todo-app-with-chatbot --yes)",
+      "Bash(git add .)",
+      "Bash(git commit -m \"Fix: Update vercel.json to set correct root directory for Next.js app\")",
+      "Bash(git push origin main)",
+      "Bash(git pull origin main)",
+      "Bash(git add vercel.json)",
+      "Bash(git commit -m \"chore: add vercel.json to configure Next.js root directory\")",
+      "mcp__vercel__get_project",
+      "mcp__vercel__get_deployment_build_logs",
+      "mcp__vercel__get_deployment",
+      "Bash(git commit -m \"fix: update vercel.json in front directory\")",
+      "Bash(git commit -m \"chore: update vercel.json with explicit build commands\")",
+      "Bash(git commit -m \"feat: add vercel.json at root to specify front directory as project root\")",
+      "Bash(git commit -m \"chore: update vercel.json to properly specify front as root directory\")",
+      "Bash(findstr /n /i \"authresult\\\\|isCancelled\\\\|setUser\" hooks/useAuth.tsx)",
+      "Bash(git commit -m \"fix: resolve undefined variable issues in api.ts and useAuth.tsx\")"
+    ]
+  }
+}
